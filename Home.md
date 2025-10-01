@@ -5,6 +5,19 @@
 * /home/git/data/gitlab 경로에 backups, config, data, logs, ssl 폴더 생성
 * ssl 에 self sign 용으로 등록할 인증서 및 개인키 생성
 
+* SSL 디렉토리 생성
+* sudo mkdir -p /home/git/data/gitlab/ssl
+
+* 자체 서명 인증서 생성 (10년 유효)
+* sudo openssl req -x509 -nodes -days 3650 -newkey rsa:2048 \
+*   -keyout /home/git/data/gitlab/ssl/gitlab.key \
+*   -out /home/git/data/gitlab/ssl/gitlab.crt \
+*   -subj "/C=KR/ST=Seoul/L=Seoul/O=MyOrg/CN=192.168.0.12"
+
+* 권한 설정
+* sudo chmod 600 /home/git/data/gitlab/ssl/gitlab.key
+* sudo chmod 644 /home/git/data/gitlab/ssl/gitlab.crt
+
 ### 실행 절차
 
 1. 실행 (저장소가 세팅되는 동안 몇 분 정도 걸림)
