@@ -34,3 +34,6 @@
 * docker stop gitlab
 * docker-compose down -v
 
+### 참고 사항
+* 인증서와 키는 192.168.0.1.CRT, 192.168.0.1.KEY 이런 이런 식으로 생성되어 볼륨 저장소에 등록되어 있어야 함
+
