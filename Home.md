@@ -9,10 +9,10 @@
 * sudo mkdir -p /home/git/data/gitlab/ssl
 
 * 자체 서명 인증서 생성 (10년 유효)
-* sudo openssl req -x509 -nodes -days 3650 -newkey rsa:2048 \
-*   -keyout /home/git/data/gitlab/ssl/gitlab.key \
-*   -out /home/git/data/gitlab/ssl/gitlab.crt \
-*   -subj "/C=KR/ST=Seoul/L=Seoul/O=MyOrg/CN=192.168.0.12"
+sudo openssl req -x509 -nodes -days 3650 -newkey rsa:2048 \
+   -keyout /home/git/data/gitlab/ssl/gitlab.key \
+  -out /home/git/data/gitlab/ssl/gitlab.crt \
+   -subj "/C=KR/ST=Seoul/L=Seoul/O=MyOrg/CN=192.168.0.12"
 
 * 권한 설정
 * sudo chmod 600 /home/git/data/gitlab/ssl/gitlab.key
@@ -37,6 +37,8 @@
 ### 참고 사항
 * 인증서와 키는 192.168.0.1.CRT, 192.168.0.1.KEY 이런 이런 식으로 생성되어 볼륨 저장소에 등록되어 있어야 함
 *  git 저장소 크기: client_max_body_size 에서 설정
+
+
  
 
 
